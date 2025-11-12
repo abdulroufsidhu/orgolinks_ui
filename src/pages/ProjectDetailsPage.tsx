@@ -329,7 +329,7 @@ export default function ProjectDetailsPage() {
                     </ListItemIcon>
                     <ListItemText
                       primary={user.username}
-                      secondary={`Added ${formatRelativeTime(user.addedAt)}`}
+                      secondary={`Added ${formatRelativeTime(user.created_at)}`}
                     />
                     <Chip
                       label={getRoleDisplayName(user.role)}

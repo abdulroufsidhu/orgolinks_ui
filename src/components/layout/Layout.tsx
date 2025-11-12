@@ -55,11 +55,6 @@ const menuItems = [
     path: '/projects',
   },
   {
-    text: 'Users',
-    icon: <People />,
-    path: '/users',
-  },
-  {
     text: 'Tokens',
     icon: <Token />,
     path: '/tokens',

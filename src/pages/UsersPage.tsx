@@ -275,48 +275,50 @@ export default function UsersPage() {
             </Box>
           ) : (
             <List>
-              {filteredUsers.map((user) => (
-                <ListItem key={user.id}>
-                  <ListItemIcon>
-                    <Avatar sx={{ bgcolor: 'primary.main' }}>
-                      {getRoleIcon(user.role)}
-                    </Avatar>
-                  </ListItemIcon>
-                  <ListItemText
-                    primary={
+              {filteredUsers.map((user) => {
+                return (
+                  <ListItem key={user.id}>
+                    <ListItemIcon>
+                      <Avatar sx={{ bgcolor: 'primary.main' }}>
+                        {getRoleIcon(user.role)}
+                      </Avatar>
+                    </ListItemIcon>
+                    <ListItemText
+                      primary={
+                        <Box display="flex" alignItems="center" gap={1}>
+                          <Typography variant="body1" fontWeight="bold">
+                            {user.username}
+                          </Typography>
+                          {user.username === state.user?.username && (
+                            <Chip label="You" size="small" variant="outlined" />
+                          )}
+                        </Box>
+                      }
+                      secondary={`Added ${formatRelativeTime(user.createdAt)}`}
+                    />
+                    <ListItemSecondaryAction>
                       <Box display="flex" alignItems="center" gap={1}>
-                        <Typography variant="body1" fontWeight="bold">
-                          {user.username}
-                        </Typography>
-                        {user.username === state.user?.username && (
-                          <Chip label="You" size="small" variant="outlined" />
+                        <Chip
+                          label={getRoleDisplayName(user.role)}
+                          size="small"
+                          color={getRoleColor(user.role)}
+                          variant="outlined"
+                        />
+                        {canManageUsers && user.username !== state.user?.username && (
+                          <IconButton
+                            edge="end"
+                            color="error"
+                            onClick={() => handleRemoveUser(user.username)}
+                            disabled={removeUserMutation.isPending}
+                          >
+                            <PersonRemove />
+                          </IconButton>
                         )}
                       </Box>
-                    }
-                    secondary={`Added ${formatRelativeTime(user.addedAt)}`}
-                  />
-                  <ListItemSecondaryAction>
-                    <Box display="flex" alignItems="center" gap={1}>
-                      <Chip
-                        label={getRoleDisplayName(user.role)}
-                        size="small"
-                        color={getRoleColor(user.role)}
-                        variant="outlined"
-                      />
-                      {canManageUsers && user.username !== state.user?.username && (
-                        <IconButton
-                          edge="end"
-                          color="error"
-                          onClick={() => handleRemoveUser(user.username)}
-                          disabled={removeUserMutation.isPending}
-                        >
-                          <PersonRemove />
-                        </IconButton>
-                      )}
-                    </Box>
-                  </ListItemSecondaryAction>
-                </ListItem>
-              ))}
+                    </ListItemSecondaryAction>
+                  </ListItem>
+                );
+              })}
             </List>
           )}
         </CardContent>

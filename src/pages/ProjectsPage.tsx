@@ -187,9 +187,9 @@ export default function ProjectsPage() {
     setDeleteDialogOpen(true);
   };
 
-  const handleViewUsers = () => {
+  const handleViewUsers = (projectKey: string) => {
     handleMenuClose();
-    navigate(`/projects/${selectedProject?.projectKey}/users`);
+    navigate(`/projects/${projectKey}/users`);
   };
 
   const handleViewTokens = () => {
@@ -252,7 +252,7 @@ export default function ProjectsPage() {
             size="small"
             variant="outlined"
             startIcon={<People />}
-            onClick={handleViewUsers}
+            onClick={() => handleViewUsers(project.projectKey)}
             fullWidth
           >
             Users
@@ -478,7 +478,7 @@ export default function ProjectsPage() {
           </ListItemIcon>
           <ListItemText>Edit Project</ListItemText>
         </MenuItem>
-        <MenuItem onClick={handleViewUsers}>
+        <MenuItem onClick={() => !!!selectedProject ? null : handleViewUsers(selectedProject!.projectKey)}>
           <ListItemIcon>
             <People fontSize="small" />
           </ListItemIcon>

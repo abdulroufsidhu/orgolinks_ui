@@ -52,7 +52,7 @@ export interface ProjectUser {
   id: number;
   username: string;
   role: ProjectRole;
-  addedAt: string;
+  createdAt: string;
 }
 
 export type ProjectRole = 'OWNER' | 'ADMIN' | 'USER';
